@@ -4,7 +4,8 @@ import { createHash } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
-const DB_PATH = process.env.ISPAT_DB ?? resolve(import.meta.dirname, '../data/ispatone.db');
+// On Vercel only /tmp is writable (per instance, not shared, not persistent).
+const DB_PATH = process.env.ISPAT_DB ?? (process.env.VERCEL ? '/tmp/ispatone.db' : resolve(import.meta.dirname, '../data/ispatone.db'));
 if (DB_PATH !== ':memory:') mkdirSync(dirname(DB_PATH), { recursive: true });
 
 export const db = new DatabaseSync(DB_PATH);

@@ -1,7 +1,4 @@
 // Plug-in loader. Every file in src/modules/ default-exports a ModuleDef (or an array of them).
-import { readdirSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { Router } from 'express';
 import { db, one, insert } from './db.ts';
 import { registerModuleAccess, APPROVERS, hashPassword, ROLES, SELF_SERVICE_HOME, type Access } from './auth.ts';
@@ -34,11 +31,11 @@ export interface ModuleDef {
 export const MODULE_DEFS: ModuleDef[] = [];
 
 export async function loadModules() {
-  const dir = resolve(import.meta.dirname, 'modules');
-  let files: string[] = [];
-  try { files = readdirSync(dir).filter((f) => f.endsWith('.ts')).sort(); } catch { /* no modules */ }
-  for (const f of files) {
-    const m = (await import(pathToFileURL(resolve(dir, f)).href)).default as ModuleDef | ModuleDef[];
+  // Static registry (see moduleRegistry.ts) so deployment bundlers include every module file.
+  const { MODULE_FILES } = await import('./moduleRegistry.ts');
+  for (const f of Object.keys(MODULE_FILES).sort()) {
+    const m = MODULE_FILES[f] as ModuleDef | ModuleDef[] | undefined;
+    if (!m) continue;
     for (const def of Array.isArray(m) ? m : [m]) MODULE_DEFS.push(def);
   }
   MODULE_DEFS.sort((a, b) => (a.order ?? 50) - (b.order ?? 50));

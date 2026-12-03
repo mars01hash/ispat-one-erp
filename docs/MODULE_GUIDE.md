@@ -12,6 +12,8 @@ Read those three files first.
 ## Server
 
 `server/src/modules/<name>.ts` default-exports a `ModuleDef` (or an array). See `server/src/modules.ts`.
+Then add the file to `server/src/moduleRegistry.ts` (a static import list, so deployment bundlers include it);
+`test/integration.test.ts` fails if a file in `src/modules/` is missing from the registry.
 
 | Field | Purpose |
 |---|---|

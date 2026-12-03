@@ -39,8 +39,12 @@ async function as(user: string, path: string, init: RequestInit = {}) {
   return { status: r.status, body: await r.json().catch(() => null) };
 }
 
-test('all modules load', () => {
+test('all modules load', async () => {
   assert.ok(MODULE_DEFS.length >= 25, `only ${MODULE_DEFS.length} modules`);
+  const { readdirSync } = await import('node:fs');
+  const { MODULE_FILES } = await import('../src/moduleRegistry.ts');
+  const onDisk = readdirSync(new URL('../src/modules/', import.meta.url)).filter((f) => f.endsWith('.ts')).sort();
+  assert.deepEqual(Object.keys(MODULE_FILES).sort(), onDisk, 'src/moduleRegistry.ts must list every file in src/modules');
 });
 
 test('books balance with every module posting', () => {
