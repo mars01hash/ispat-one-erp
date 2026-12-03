@@ -1,0 +1,15 @@
+{
+  "name": "ispatone-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/index.ts",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/index.ts",
+    "seed": "node --disable-warning=ExperimentalWarning src/seed.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test test/flows.test.ts test/commercial.test.ts test/finance.test.ts test/plant.test.ts test/customer.test.ts test/integration.test.ts"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

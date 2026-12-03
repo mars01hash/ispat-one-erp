@@ -1,0 +1,13 @@
+{
+  "name": "ispatone-erp",
+  "private": true,
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix web install",
+    "build": "npm --prefix web run build",
+    "start": "npm --prefix server start",
+    "dev:api": "npm --prefix server run dev",
+    "dev:web": "npm --prefix web run dev",
+    "reset-demo": "npm --prefix server run seed",
+    "test": "npm --prefix server test"
+  }
+}

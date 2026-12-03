@@ -1,0 +1,23 @@
+// Simple 24x24 stroke icon paths for nav items (import from modules: `import { ICONS } from '../icons'`).
+export const ICONS = {
+  doc: 'M7 3h10l4 4v14H3V3h4zM8 12h8M8 16h5',
+  ship: 'M3 17l2 4h14l2-4M5 17V9h14v8M12 3v6M8 9V6h8v3',
+  bank: 'M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18M12 3l9 5H3z',
+  gear: 'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12l2-1-2-4-2 1-2-2 1-2-4-2-1 2h-2l-1-2-4 2 1 2-2 2-2-1-2 4 2 1v2l-2 1 2 4 2-1 2 2-1 2 4 2 1-2h2l1 2 4-2-1-2 2-2 2 1 2-4-2-1z',
+  bolt: 'M13 2L4 14h7l-1 8 9-12h-7z',
+  people: 'M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M10 10a4 4 0 100-8 4 4 0 000 8zM21 20v-2a4 4 0 00-3-3.9',
+  shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z',
+  leaf: 'M5 21c0-9 6-15 15-16-1 9-7 15-16 16zM5 21l7-7',
+  chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  truck: 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zm10 0a2 2 0 100-4 2 2 0 000 4z',
+  calendar: 'M4 5h16v16H4zM4 10h16M9 3v4M15 3v4',
+  sparkle: 'M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z',
+  store: 'M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6',
+  globe: 'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+  scale: 'M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z',
+  layers: 'M3 7l9-4 9 4-9 4-9-4zm0 5l9 4 9-4M3 17l9 4 9-4',
+  cut: 'M6 6a3 3 0 100 .01M6 18a3 3 0 100 .01M8.5 8.5L20 20M8.5 15.5L20 4',
+  phone: 'M7 2h10v20H7zM11 18h2',
+  wrench: 'M14 7a4 4 0 105 5l-9 9-3-3 9-9a4 4 0 01-2-2z',
+  flame: 'M12 3c3 4 5 6 5 9a5 5 0 01-10 0c0-3 2-5 5-9z',
+};
