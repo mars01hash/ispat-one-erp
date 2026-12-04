@@ -1,0 +1,17 @@
+# Render Blueprint: runs IspatOne as one long-running Node server
+# (API + built Vue app), the same way `npm start` does locally.
+# Free plan: the service sleeps after 15 min idle and the SQLite demo
+# database is rebuilt (Meghna Demo Steel Mills) on every restart.
+services:
+  - type: web
+    name: ispatone-erp
+    runtime: node
+    plan: free
+    branch: master
+    buildCommand: npm run setup && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"

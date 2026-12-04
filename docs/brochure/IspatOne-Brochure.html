@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IspatOne ERP Brochure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Hind+Siliguri:wght@500;600;700&display=swap">
+<style>
+/* IspatOne print brochure, 8 x A4. Same system as the TB-ERP rice mill brochure:
+   navy covers and panels, one strong blue, white pages with thick top rules, photos bleeding off the top. */
+:root {
+  --ink: #0f1c33;
+  --ink-2: #172a4a;
+  --blue: #2563eb;
+  --blue-2: #3b82f6;
+  --soft-blue: #93b4f5;
+  --paper: #f3f5fa;
+  --line: #dde3ee;
+  --muted: #5a6880;
+  --amber: #e8a33d;
+  --rust: #a8361a;
+  --f-head: 'Space Grotesk', 'Inter', Arial, sans-serif;
+  --f-body: 'Inter', Arial, sans-serif;
+  --f-mono: 'JetBrains Mono', Consolas, monospace;
+  --f-bn: 'Hind Siliguri', 'Nirmala UI', sans-serif;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #8a93a3; }
+body { font: 10.5pt/1.5 var(--f-body); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; margin: 0 auto 10mm; background: #fff; position: relative; overflow: hidden; break-after: page; display: flex; flex-direction: column; }
+.page:last-child { break-after: auto; margin-bottom: 0; }
+@media print { html, body { background: #fff; } .page { margin: 0; } }
+h1, h2, h3 { font-family: var(--f-head); margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+.pad { padding: 0 18mm; }
+.eyebrow { font: 700 8pt/1 var(--f-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--blue); }
+.h2 { font-size: 25pt; line-height: 1.12; font-weight: 700; margin-top: 4mm; }
+.lead { font-size: 11.5pt; color: var(--muted); margin-top: 4mm; max-width: 150mm; }
+.mono { font-family: var(--f-mono); }
+.bn { font-family: var(--f-bn); }
+.foot { margin-top: auto; padding: 0 18mm 10mm; }
+.foot div { border-top: 1px solid var(--line); padding-top: 4mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: var(--muted); }
+.foot b { color: var(--ink); }
+.photo { width: 100%; object-fit: cover; display: block; }
+
+/* brand */
+.mark { display: flex; align-items: center; gap: 3.5mm; }
+.mark .tile { width: 12mm; height: 12mm; border-radius: 3mm; background: #fff; display: grid; place-items: center; overflow: hidden; }
+.mark .tile img { width: 10.5mm; }
+.mark b { display: block; font: 700 17pt/1 var(--f-head); color: #fff; }
+.mark b span { color: var(--soft-blue); }
+.mark small { display: block; margin-top: 1.5mm; font: 600 7pt/1 var(--f-body); letter-spacing: 0.2em; color: #9fb0cf; text-transform: uppercase; }
+.wordmark { text-align: right; }
+.wordmark b { font: 700 16pt/1 var(--f-head); color: #fff; }
+.wordmark b span { color: var(--blue-2); }
+.wordmark small { display: block; margin-top: 2mm; font: 600 6.5pt/1.4 var(--f-body); letter-spacing: 0.25em; color: #9fb0cf; }
+
+/* ── P1 cover ── */
+.cover { background: var(--ink); color: #fff; }
+.cover .top { display: flex; justify-content: space-between; align-items: center; padding: 10mm 18mm; }
+.cover .demo { text-align: right; }
+.cover .demo small { display: block; font: 600 7.5pt/1 var(--f-body); letter-spacing: 0.25em; color: #9fb0cf; }
+.cover .demo b { display: block; margin-top: 2mm; font: 600 10.5pt/1 var(--f-body); }
+.cover .hero { position: relative; height: 150mm; }
+.cover .hero img { height: 100%; }
+.cover .tag { position: absolute; left: 18mm; bottom: -5mm; background: var(--blue); color: #fff; font: 600 10pt/1 var(--f-body); padding: 4mm 6mm; }
+.cover h1 { font-size: 40pt; line-height: 1.04; font-weight: 700; margin-top: 16mm; }
+.cover .lead { color: #c3cfe6; font-size: 12.5pt; max-width: 150mm; }
+.cover .base { margin-top: auto; padding: 0 18mm 12mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; }
+.chips { display: flex; flex-wrap: wrap; gap: 2.5mm; max-width: 120mm; }
+.chips span { border: 1px solid rgb(159 176 207 / 0.45); padding: 2.2mm 3.5mm; font-size: 9pt; color: #dfe7f5; }
+
+/* ── P2 why ── */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 9mm; }
+.card { background: var(--paper); border-top: 1.4mm solid var(--ink); padding: 5.5mm 6mm 6mm; }
+.card h3 { font-size: 13pt; display: flex; gap: 2.5mm; align-items: baseline; }
+.card h3 i { font: 700 8.5pt/1 var(--f-mono); font-style: normal; color: var(--blue); }
+.card p { font-size: 9.5pt; color: var(--muted); margin-top: 3mm; }
+.card p.fix { color: var(--ink); }
+.card p.fix b { font-weight: 700; }
+
+/* ── P3 flow + dashboard ── */
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.2mm; margin-top: 8mm; }
+.step .hd { padding: 4mm 4mm 4.5mm; color: #fff; }
+.step .hd small { display: block; font: 700 7pt/1 var(--f-body); letter-spacing: 0.18em; color: #b9c8e8; }
+.step .hd b { display: block; margin-top: 2mm; font: 700 13pt/1 var(--f-head); }
+.step:nth-child(1) .hd { background: #0f1c33; }
+.step:nth-child(2) .hd { background: #172d55; }
+.step:nth-child(3) .hd { background: #1d3d78; }
+.step:nth-child(4) .hd { background: #2350a8; }
+.step:nth-child(5) .hd { background: var(--blue); }
+.step ul { list-style: none; margin: 3mm 0 0; padding: 0 1mm; display: grid; gap: 1.6mm; font-size: 8.8pt; }
+.dash { margin: 8mm 18mm 0; background: var(--ink); color: #fff; padding: 7mm; }
+.dash .hd { display: flex; justify-content: space-between; align-items: baseline; }
+.dash .hd small { font: 700 7.5pt/1 var(--f-body); letter-spacing: 0.2em; color: var(--soft-blue); }
+.dash .hd em { font-style: normal; font-size: 8pt; color: #9fb0cf; }
+.dash h3 { font-size: 15pt; margin-top: 2mm; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; margin-top: 5mm; }
+.kpi { background: var(--ink-2); padding: 4mm; }
+.kpi small { display: block; font-size: 8pt; color: #9fb0cf; }
+.kpi b { display: block; font: 700 17pt/1.15 var(--f-head); margin-top: 2mm; }
+.kpi span { display: block; font-size: 7.8pt; color: #9fb0cf; margin-top: 1mm; }
+.dash .row { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; margin-top: 2.5mm; }
+.panel { background: var(--ink-2); padding: 4.5mm; }
+.panel b.t { font-size: 9.5pt; }
+.bars { height: 40mm; display: flex; align-items: flex-end; gap: 2mm; margin-top: 4mm; border-bottom: 1px solid #2b416a; }
+.bars i { flex: 1; background: var(--blue-2); }
+.bars i.hi { background: var(--amber); }
+.panel .cap { font-size: 7.8pt; color: #9fb0cf; margin-top: 2.5mm; }
+.alerts { list-style: none; margin: 3.5mm 0 0; padding: 0; display: grid; gap: 2.6mm; font-size: 8.8pt; color: #dfe7f5; }
+.alerts li { display: flex; gap: 2.5mm; align-items: flex-start; }
+.alerts li::before { content: ''; flex: none; width: 2.6mm; height: 2.6mm; margin-top: 1mm; background: var(--soft-blue); }
+.alerts li.w::before { background: var(--amber); }
+
+/* ── P4 buy & weigh ── */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 8mm; }
+.box { border: 1px solid var(--line); }
+.box .bh { display: flex; justify-content: space-between; align-items: baseline; padding: 3.5mm 4.5mm; background: var(--paper); border-bottom: 1px solid var(--line); font-weight: 700; font-size: 9.8pt; }
+.box .bh em { font-style: normal; font-weight: 400; font-size: 8pt; color: var(--muted); }
+.box .bb { padding: 4mm 4.5mm; }
+.calc small { display: block; font-size: 8pt; color: var(--muted); }
+.calc .big { display: flex; justify-content: space-between; align-items: center; margin-top: 1mm; }
+.calc .big b { font: 700 16pt/1.1 var(--f-head); }
+.verdict { font: 700 9pt/1 var(--f-body); color: #fff; padding: 2.5mm 3.5mm; letter-spacing: 0.04em; }
+.verdict.go { background: var(--blue); }
+.verdict.no { background: var(--rust); }
+.calc hr { border: 0; border-top: 1px dashed var(--line); margin: 3.5mm 0; }
+.calc p { font-size: 8.8pt; color: var(--muted); margin-top: 3mm; }
+.slip { font: 500 8.6pt/1 var(--f-mono); display: grid; gap: 0; }
+.slip div { display: flex; justify-content: space-between; padding: 1.55mm 0; }
+.slip .dim { color: var(--muted); }
+.slip .rule { border-top: 1px solid var(--line); margin-top: 1mm; padding-top: 2.5mm; }
+.slip .tot { font-weight: 600; }
+.feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-top: 8mm; }
+.feat svg { width: 7mm; height: 7mm; stroke: var(--blue); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.feat h3 { font-size: 11pt; margin-top: 2mm; }
+.feat p { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+
+/* ── P5 melt ── */
+.trace { margin-top: 8mm; background: var(--paper); border: 1px solid var(--line); padding: 5mm; }
+.trace .th { display: flex; justify-content: space-between; font-size: 9.5pt; font-weight: 700; }
+.trace .th em { font-style: normal; font-weight: 400; font-size: 8pt; color: var(--muted); }
+.tgrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; margin-top: 4mm; align-items: start; }
+.tgrid h4 { margin: 0 0 2.5mm; font: 700 7.5pt/1 var(--f-body); letter-spacing: 0.16em; color: var(--muted); }
+.lot { background: #fff; border: 1px solid var(--line); padding: 2.6mm 3mm; display: flex; justify-content: space-between; font-size: 8.8pt; margin-bottom: 2mm; }
+.lot b { font-weight: 600; }
+.lot b.bad { color: var(--rust); }
+.tgrid .note { font-size: 7.8pt; color: var(--muted); }
+.heat { background: var(--ink); color: #fff; padding: 4mm; }
+.heat b { display: block; font: 700 12pt/1.25 var(--f-head); }
+.heat p { font-size: 8.4pt; color: #c3cfe6; margin-top: 2mm; }
+.flag { display: inline-block; margin-top: 3mm; background: var(--amber); color: var(--ink); font: 700 7.8pt/1 var(--f-body); padding: 2mm 2.5mm; letter-spacing: 0.04em; }
+.two-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; margin-top: 7mm; }
+.two-list > div { border-top: 1px solid var(--line); padding: 4mm 0; }
+.two-list h3 { font-size: 11pt; }
+.two-list p { font-size: 9pt; color: var(--muted); margin-top: 1.5mm; }
+
+/* ── P6 sell ── */
+.sell { display: grid; grid-template-columns: 76mm 1fr; gap: 9mm; margin-top: 7mm; align-items: start; }
+.phone { border: 3mm solid var(--ink); border-radius: 7mm; background: var(--paper); padding: 6mm 5mm; }
+.phone small { font: 700 7.5pt/1 var(--f-body); letter-spacing: 0.18em; color: var(--blue); }
+.phone h3 { font-size: 12pt; margin-top: 2.5mm; }
+.phone dl { margin: 4mm 0 0; background: #fff; border: 1px solid var(--line); padding: 3mm; display: grid; grid-template-columns: auto 1fr; gap: 1.8mm 3mm; font-size: 8.6pt; }
+.phone dt { color: var(--muted); }
+.phone dd { margin: 0; text-align: right; font-weight: 600; }
+.phone dd.r { color: var(--rust); }
+.phone .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; margin-top: 14mm; }
+.phone .btns span { text-align: center; padding: 3.5mm 0; font-weight: 600; font-size: 9.5pt; border: 1px solid var(--line); background: #fff; }
+.phone .btns span:first-child { background: var(--blue); color: #fff; border-color: var(--blue); }
+.list > div { padding-bottom: 3.6mm; }
+.list h3 { font-size: 11pt; }
+.list p { font-size: 9pt; color: var(--muted); margin-top: 1mm; }
+.fin { margin: 7mm 18mm 0; background: var(--ink); color: #fff; padding: 6mm 7mm; }
+.fin small { font: 700 7.5pt/1 var(--f-body); letter-spacing: 0.2em; color: var(--soft-blue); }
+.fin .g { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 8mm; margin-top: 4mm; }
+.fin h3 { font: 700 10pt/1.2 var(--f-body); }
+.fin p { font-size: 8.8pt; color: #c3cfe6; margin-top: 1mm; }
+
+/* ── P7 modules ── */
+.mods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6mm 4.5mm; margin-top: 7mm; }
+.mods > div { border-top: 1.2mm solid var(--ink); padding-top: 3mm; }
+.mods h3 { font-size: 9.6pt; font-weight: 700; }
+.mods ul { list-style: none; margin: 2mm 0 0; padding: 0; display: grid; gap: 1.1mm; font-size: 8.2pt; color: #2b3a55; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 7mm; }
+.ai { background: var(--ink); color: #fff; padding: 6mm; display: flex; flex-direction: column; }
+.ai small, .roles small { font: 700 7.5pt/1 var(--f-body); letter-spacing: 0.2em; color: var(--soft-blue); }
+.roles small { color: var(--blue); }
+.ai h3 { font-size: 14pt; line-height: 1.2; margin-top: 3mm; }
+.ai ul { list-style: none; margin: 4mm 0 0; padding: 0; display: grid; gap: 2mm; font-size: 9pt; color: #dfe7f5; }
+.ai .q { margin-top: 4mm; background: var(--ink-2); padding: 3mm 3.5mm; font-size: 10pt; }
+.ai .q em { display: block; font-style: normal; font-family: var(--f-body); font-size: 8pt; color: #9fb0cf; margin-top: 1mm; }
+.ai p.c { margin-top: auto; padding-top: 4mm; font-size: 8pt; color: #9fb0cf; }
+.roles { background: var(--paper); border: 1px solid var(--line); padding: 6mm; }
+.roles .rg { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 4mm; margin-top: 3.5mm; font-size: 8.8pt; }
+.roles p { font-size: 8.6pt; color: var(--muted); margin-top: 3.5mm; }
+.roles .bnl { border-top: 1px solid var(--line); margin-top: 4mm; padding-top: 3.5mm; }
+.roles .bnl b { font: 700 15pt/1.2 var(--f-bn); }
+
+/* ── P8 close ── */
+.close { background: var(--ink); color: #fff; }
+.close .h2 { color: #fff; }
+.close .lead { color: #c3cfe6; }
+.close .eyebrow { color: var(--soft-blue); }
+.four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; margin-top: 9mm; }
+.four > div { border-top: 1.2mm solid var(--blue-2); padding-top: 4mm; }
+.four i { font: 600 20pt/1 var(--f-head); font-style: normal; color: var(--soft-blue); }
+.four h3 { font: 700 11pt/1.2 var(--f-body); margin-top: 3mm; }
+.four p { font-size: 9pt; color: #c3cfe6; margin-top: 1.5mm; }
+.try { margin: 9mm 18mm 0; background: var(--ink-2); padding: 7mm; display: grid; grid-template-columns: 1fr 38mm; gap: 7mm; align-items: center; }
+.try small { font: 700 7.5pt/1 var(--f-body); letter-spacing: 0.2em; color: var(--soft-blue); }
+.try .url { font: 600 17pt/1.2 var(--f-head); margin-top: 3mm; }
+.try p { font-size: 9.5pt; color: #c3cfe6; margin-top: 3mm; }
+.try p b { color: #fff; }
+.try .logins { margin-top: 3mm; display: flex; flex-wrap: wrap; gap: 1.8mm; }
+.try .logins span { font: 500 8pt/1 var(--f-mono); background: rgb(255 255 255 / 0.08); border: 1px solid rgb(147 180 245 / 0.3); padding: 1.6mm 2.2mm; color: #e6edff; }
+.qr { width: 38mm; height: 38mm; background: #fff; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 7.5pt; padding: 3mm; }
+.qr-cap { text-align: center; font-size: 7.5pt; color: #9fb0cf; margin-top: 2mm; }
+.close .base { margin-top: auto; padding: 0 18mm 11mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; }
+.credits { font-size: 7.2pt; line-height: 1.5; color: #9fb0cf; text-align: right; max-width: 105mm; }
+</style>
+</head>
+<body>
+
+<!-- ═════════ 1 · COVER ═════════ -->
+<section class="page cover">
+  <div class="top">
+    <div class="mark"><span class="tile"><img src="img/techbeez-logo.jpg" alt=""></span><div><b>Ispat<span>One</span></b><small>Steel ERP · by TechBeez</small></div></div>
+    <div class="demo"><small>LIVE DEMO</small><b>[DEMO URL]</b></div>
+  </div>
+  <div class="hero"><img class="photo" src="img/cover.jpg" alt="Molten steel pouring from an electric arc furnace into a ladle"><span class="tag">Built for steel and rebar mills in Bangladesh</span></div>
+  <div class="pad">
+    <h1>Scrap to rebar,<br>on one screen.</h1>
+    <p class="lead">From the weighbridge to the bank: scrap buying and LC imports, melt shop and rolling mill, quality, dealer sales, dispatch, VAT and accounts in a single system that speaks your mill's language.</p>
+  </div>
+  <div class="base">
+    <div class="chips"><span>EAF, IF &amp; rolling</span><span>MT, kg &amp; BDT</span><span>LC &amp; UPAS</span><span>Mushak 6.3 &amp; 9.1</span><span>BDS ISO 6935-2</span><span class="bn">বাংলা / English</span></div>
+    <div class="wordmark"><b>Tech<span>Beez</span></b><small>AI PRODUCT &amp; SOFTWARE<br>SOLUTIONS</small></div>
+  </div>
+</section>
+
+<!-- ═════════ 2 · WHY ═════════ -->
+<section class="page">
+  <div class="pad" style="padding-top:16mm">
+    <p class="eyebrow">01 · Why IspatOne</p>
+    <h2 class="h2">A steel mill rarely loses money in one big way. It loses it in kilograms, kilowatt-hours and credit, a little on every truck and every heat.</h2>
+    <p class="lead">IspatOne puts a rule, a record and an alert on each of those places, so the owner sees the cost in taka instead of finding it at year end.</p>
+    <div class="cards">
+      <div class="card"><h3><i>01</i>Weights typed in by hand</h3><p>Gross and tare are written on slips, tares repeat from truck to truck, and nobody can prove what the scale really said.</p><p class="fix"><b>With IspatOne:</b> weights are read from the indicator only when stable. A manual entry needs a reason and the Plant Head's approval, and stays on record.</p></div>
+      <div class="card"><h3><i>02</i>Grading that favours friends</h3><p>Grade split and deductions for moisture, dust and non-ferrous change with the grader on duty.</p><p class="fix"><b>With IspatOne:</b> every truck gets a grade split and deductions in kg, and a report compares graders and suppliers side by side.</p></div>
+      <div class="card"><h3><i>03</i>Power and yield seen too late</h3><p>kWh per tonne and melt-to-rolling yield are worked out in a spreadsheet at month end.</p><p class="fix"><b>With IspatOne:</b> each heat and shift shows its kWh per tonne, yield and cost per tonne against target the same day.</p></div>
+      <div class="card"><h3><i>04</i>Quality claims and fake rebar</h3><p>When a builder complains, nobody can say which heat or scrap a bundle came from, and look-alike bars carry your name.</p><p class="fix"><b>With IspatOne:</b> every bundle has a QR tag linked to its heat, test results and scrap. Any engineer can scan it to check it is genuine.</p></div>
+      <div class="card"><h3><i>05</i>Credit that runs away</h3><p>Dealers lift past their limits on a phone call and old dues keep ageing.</p><p class="fix"><b>With IspatOne:</b> a DO over the limit stops until the owner approves it from a phone; payments are verified by Accounts before the truck loads.</p></div>
+      <div class="card"><h3><i>06</i>LC dates and VAT paperwork</h3><p>Bill maturities live in a diary and Mushak registers are rebuilt by hand every month.</p><p class="fix"><b>With IspatOne:</b> an LC calendar warns before bills fall due, and Mushak 6.1 to 6.8 and the 9.1 return come from the transactions themselves.</p></div>
+    </div>
+  </div>
+  <div class="foot"><div><span>IspatOne · Steel ERP by TechBeez</span><b>02</b></div></div>
+</section>
+
+<!-- ═════════ 3 · FLOW ═════════ -->
+<section class="page">
+  <div class="pad" style="padding-top:16mm">
+    <p class="eyebrow">02 · How it fits together</p>
+    <h2 class="h2">One system, laid out the way steel moves through your mill.</h2>
+    <p class="lead">Every step writes its own accounting entries. Nobody re-types a weighbridge slip into the ledger, and the owner's dashboard is never a day behind.</p>
+    <div class="steps">
+      <div class="step"><div class="hd"><small>STEP 1</small><b>Buy</b></div><ul><li>Suppliers &amp; POs</li><li>LC &amp; UPAS</li><li>Shipments</li><li>Landed cost</li><li>Ship-breaking</li></ul></div>
+      <div class="step"><div class="hd"><small>STEP 2</small><b>Receive</b></div><ul><li>Gate entry</li><li>Weighbridge</li><li>Scrap grading</li><li>MRR &amp; yard stock</li><li>Gate pass</li></ul></div>
+      <div class="step"><div class="hd"><small>STEP 3</small><b>Melt &amp; roll</b></div><ul><li>Planning &amp; charge mix</li><li>Melt shop heats</li><li>Billet casting</li><li>Rolling &amp; bundles</li><li>QC release</li></ul></div>
+      <div class="step"><div class="hd"><small>STEP 4</small><b>Sell</b></div><ul><li>DO desk &amp; pricing</li><li>Dealers &amp; credit</li><li>Payments</li><li>Loading by scan</li><li>Depots &amp; export</li></ul></div>
+      <div class="step"><div class="hd"><small>STEP 5</small><b>Account</b></div><ul><li>General ledger</li><li>Bank &amp; loans</li><li>Mushak VAT</li><li>Costing</li><li>Fixed assets</li></ul></div>
+    </div>
+  </div>
+  <div class="dash">
+    <div class="hd"><small>OWNER'S COCKPIT</small><em>Illustration · demo data</em></div>
+    <h3>The whole mill on one screen</h3>
+    <div class="kpis">
+      <div class="kpi"><small>Leakage flagged</small><b>৳ 6.8 L</b><span>by gate, grader &amp; shift</span></div>
+      <div class="kpi"><small>Liquid steel</small><b>412 MT</b><span>today, on plan</span></div>
+      <div class="kpi"><small>Power</small><b>612 kWh</b><span>per tonne · target 598</span></div>
+      <div class="kpi"><small>LC bills due</small><b>2</b><span>next 7 days</span></div>
+    </div>
+    <div class="row">
+      <div class="panel"><b class="t">kWh per tonne, last 9 heats</b><div class="bars"><i style="height:62%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:64%"></i><i class="hi" style="height:94%"></i><i style="height:60%"></i><i style="height:63%"></i><i style="height:57%"></i><i style="height:61%"></i></div><p class="cap">High-power heat highlighted in amber</p></div>
+      <div class="panel"><b class="t">Alerts</b><ul class="alerts"><li class="w">Manual weight on WB-2 waiting for Plant Head</li><li class="w">Grader deductions 2× the yard average this week</li><li>Two import bills fall due within 7 days</li><li>Dealer DO waiting for credit approval</li><li>Mushak 9.1 return due in 11 days</li></ul></div>
+    </div>
+  </div>
+  <div class="foot" style="padding-top:6mm"><div><span>IspatOne · Steel ERP by TechBeez</span><b>03</b></div></div>
+</section>
+
+<!-- ═════════ 4 · BUY & WEIGH ═════════ -->
+<section class="page">
+  <img class="photo" src="img/shipbreak.jpg" alt="A bulk carrier being recycled at a ship-breaking yard in Chattogram" style="height:72mm;object-position:center 55%">
+  <div class="pad" style="padding-top:12mm">
+    <p class="eyebrow">03 · Buy &amp; weigh</p>
+    <h2 class="h2">Know the landed cost before the ship sails. Weigh it fairly when it arrives.</h2>
+    <div class="split">
+      <div class="box calc">
+        <div class="bh">Landed cost per tonne<em>HMS 80:20 · sample</em></div>
+        <div class="bb">
+          <div class="slip">
+            <div><span>CFR USD 395 × ৳122</span><span>৳48,190</span></div>
+            <div class="dim"><span>Duties &amp; taxes (by HS code)</span><span>+ ৳2,410</span></div>
+            <div class="dim"><span>Port, C&amp;F &amp; transport</span><span>+ ৳1,150</span></div>
+            <div class="dim"><span>LC &amp; bank charges</span><span>+ ৳620</span></div>
+            <div class="rule tot"><span>Landed cost</span><span>৳52,370 / MT</span></div>
+          </div>
+          <hr>
+          <small>Local scrap offered today</small>
+          <div class="big"><b>৳54,500 / MT</b><span class="verdict go">IMPORT</span></div>
+          <p>Feeds stock valuation once received. B/L weight is checked against the weighbridge, and shortages become claims.</p>
+        </div>
+      </div>
+      <div class="box">
+        <div class="bh">Weighbridge &amp; grading slip<em>Sample</em></div>
+        <div class="bb slip">
+          <div><span>Gross</span><span>38,460 kg</span></div>
+          <div><span>Tare</span><span>− 13,680 kg</span></div>
+          <div class="tot"><span>Net</span><span>24,780 kg</span></div>
+          <div class="dim"><span>Moisture 1.5%</span><span>− 372 kg</span></div>
+          <div class="dim"><span>Dust &amp; rust 1.0%</span><span>− 248 kg</span></div>
+          <div class="dim"><span>Non-ferrous 0.4%</span><span>− 99 kg</span></div>
+          <div class="rule"><span>Accepted</span><span>24,061 kg</span></div>
+          <div><span>@ ৳58.40 / kg</span><span>৳14,05,162</span></div>
+          <div class="dim"><span>Advance adjusted</span><span>− ৳2,00,000</span></div>
+          <div class="rule tot"><span>Payable</span><span>৳12,05,162</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="feats">
+      <div class="feat"><svg viewBox="0 0 24 24"><path d="M3 17h18M6 17V9h12v8M12 9V5"/></svg><h3>Gate &amp; weighbridge</h3><p>Gross and tare from the indicator, empty-weight history per truck, a camera snapshot on every slip, and a gate pass held until paperwork is complete.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24"><path d="M3 20l5-9 4 6 3-4 6 7z"/></svg><h3>Scrap yard &amp; suppliers</h3><p>Grade split with deductions, yard stock by grade, supplier ledgers with advances, and ratings for quality and price.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg><h3>LC &amp; import</h3><p>PI, LC opening against bank limits, shipments, bill of entry duties, and a maturity calendar for every bill.</p></div>
+    </div>
+  </div>
+  <div class="foot"><div><span>IspatOne · Steel ERP by TechBeez</span><b>04</b></div></div>
+</section>
+
+<!-- ═════════ 5 · MELT ═════════ -->
+<section class="page">
+  <div class="pad" style="padding-top:16mm">
+    <p class="eyebrow">04 · Melt, roll &amp; control</p>
+    <h2 class="h2">Every heat has a cost per tonne, and every bundle has a history.</h2>
+    <p class="lead">Billets and bundles are recorded against the heat, and the heat against the scrap that went in. When chemistry or power drifts, IspatOne shows which scrap lots and which shift were behind it.</p>
+    <div class="trace">
+      <div class="th">Heat traceability<em>Illustration</em></div>
+      <div class="tgrid">
+        <div><h4>SCRAP CHARGED</h4>
+          <div class="lot"><span>Ship-breaking plate</span><b>Cu 0.12%</b></div>
+          <div class="lot"><span>Imported HMS 1 &amp; 2</span><b>Cu 0.18%</b></div>
+          <div class="lot"><span>Local mixed scrap</span><b class="bad">Cu 0.31%</b></div>
+          <p class="note">Residuals by lot</p></div>
+        <div><h4>HEAT</h4>
+          <div class="heat"><b>Heat E1-26-00031<br>EAF · night shift</b><p>Charge mix, kWh, chemistry against grade and tap weight, with deviation alerts.</p><span class="flag">CHEMISTRY CHECK</span></div></div>
+        <div><h4>OUTPUT</h4>
+          <div class="lot"><span>Billets, numbered by heat</span></div>
+          <div class="lot"><span>Rebar bundles with QR tags</span></div>
+          <div class="lot"><span>Slag &amp; mill scale</span></div>
+          <p class="note">Valued, with cost per tonne per heat</p></div>
+      </div>
+    </div>
+    <div class="two-list">
+      <div><h3>Planning &amp; charge mix</h3><p>Master schedule from open DOs, rolling campaigns by size, and a least-cost charge mix within copper, sulphur and phosphorus limits.</p></div>
+      <div><h3>Quality lab</h3><p>Yield, tensile, Agt and bend tests against BDS ISO 6935-2. Lots are released or held, and the mill test certificate is ready.</p></div>
+      <div><h3>Fraud &amp; leakage radar</h3><p>Grader and supplier outliers, repeated tares, off-hours weighments and credit overrides, each with its value in taka.</p></div>
+      <div><h3>Maintenance &amp; energy</h3><p>Preventive and breakdown jobs, MTBF and MTTR, roll shop, meters and kWh per tonne by heat and by shift.</p></div>
+    </div>
+  </div>
+  <img class="photo" src="img/mill.jpg" alt="Steel billets loaded on a rail wagon at a steel works" style="height:58mm;margin-top:6mm;object-position:center 60%">
+  <div class="foot" style="padding-top:5mm"><div><span>IspatOne · Steel ERP by TechBeez</span><b>05</b></div></div>
+</section>
+
+<!-- ═════════ 6 · SELL ═════════ -->
+<section class="page">
+  <img class="photo" src="img/rebar.jpg" alt="Bundles of rebar at a construction site" style="height:58mm;object-position:center 45%">
+  <div class="pad" style="padding-top:11mm">
+    <p class="eyebrow">05 · Sell &amp; account</p>
+    <h2 class="h2">Sell within limits. Approve from your phone. Close the books without retyping.</h2>
+    <div class="sell">
+      <div class="phone">
+        <small>APPROVAL NEEDED</small>
+        <h3>DO over dealer credit limit</h3>
+        <dl><dt>Dealer</dt><dd>Sample dealer</dd><dt>Order</dt><dd>16 mm, 20 MT</dd><dt>Raised by</dt><dd>DO desk</dd><dt>Limit used</dt><dd class="r">112%</dd></dl>
+        <div class="btns"><span>Approve</span><span>Reject</span></div>
+      </div>
+      <div class="list">
+        <div><h3>Delivery orders &amp; pricing</h3><p>Zone price lists, stock by size, and a credit check on every DO before it reaches the loading bay.</p></div>
+        <div><h3>Loading by scan</h3><p>Bundles are scanned onto the truck. Wrong sizes and over-loading are blocked, and Mushak 6.3, challan, test certificate and gate pass print together.</p></div>
+        <div><h3>Dealer portal</h3><p>Dealers see their ledger, upload deposit slips, place orders and track trucks from a phone browser.</p></div>
+        <div><h3>Depots, export &amp; tenders</h3><p>Depot stock and POS, export orders and documents, government tenders with bank guarantees.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="fin">
+    <small>FINANCE THAT WRITES ITSELF</small>
+    <div class="g">
+      <div><h3>General ledger</h3><p>Receipts, heats, dispatches and payroll post as they happen. Trial balance, P&amp;L, balance sheet, cash flow.</p></div>
+      <div><h3>VAT &amp; tax</h3><p>Mushak 6.1 to 6.8 registers, the 9.1 return, VDS and TDS with certificates.</p></div>
+      <div><h3>Bank, loans &amp; LC</h3><p>Bank reconciliation, loan schedules, LC limits and maturities in one place.</p></div>
+      <div><h3>Costing &amp; profit</h3><p>Cost per tonne at every stage; profit by size, grade, zone and dealer.</p></div>
+    </div>
+  </div>
+  <div class="foot" style="padding-top:6mm"><div><span>IspatOne · Steel ERP by TechBeez</span><b>06</b></div></div>
+</section>
+
+<!-- ═════════ 7 · MODULES ═════════ -->
+<section class="page">
+  <div class="pad" style="padding-top:16mm">
+    <p class="eyebrow">06 · Everything included</p>
+    <h2 class="h2">39 modules in 10 areas, one login.</h2>
+    <div class="mods">
+      <div><h3>Overview</h3><ul><li>Executive cockpit</li><li>Approvals</li><li>Ask IspatOne</li><li>Live plant view</li><li>Compliance calendar</li><li>Mobile cockpit</li></ul></div>
+      <div><h3>Buy &amp; receive</h3><ul><li>Procurement</li><li>LC &amp; import</li><li>Gate</li><li>Weighbridge</li><li>Scrap yard</li><li>Ship-breaking</li></ul></div>
+      <div><h3>Plan &amp; produce</h3><ul><li>Production planning</li><li>Melt shop</li><li>Continuous casting</li><li>Rolling mill</li><li>Quality &amp; lab</li><li>Inventory</li></ul></div>
+      <div><h3>Value-added</h3><ul><li>Flat products</li><li>Cut &amp; bend</li><li>Toll conversion</li></ul></div>
+      <div><h3>Upkeep &amp; energy</h3><ul><li>Maintenance</li><li>Roll shop</li><li>Energy</li></ul></div>
+      <div><h3>Sell &amp; deliver</h3><ul><li>DO desk</li><li>Dealers</li><li>Payments</li><li>Dispatch</li><li>CRM</li><li>Depots &amp; POS</li><li>Export</li><li>Tenders &amp; BGs</li><li>By-products</li><li>Fleet</li></ul></div>
+      <div><h3>Finance &amp; tax</h3><ul><li>General ledger</li><li>VAT &amp; tax</li><li>Treasury</li><li>Costing</li><li>Fixed assets</li></ul></div>
+      <div><h3>People &amp; ESG</h3><ul><li>HR &amp; payroll</li><li>Self-service</li><li>Health &amp; safety</li><li>Carbon &amp; ESG</li></ul></div>
+      <div><h3>Governance</h3><ul><li>Fraud radar</li><li>Internal audit</li><li>Documents</li><li>Legal &amp; insurance</li><li>Speak-up</li><li>Master data</li></ul></div>
+      <div><h3>Portals</h3><ul><li>Dealer portal</li><li>Vendor portal</li><li>Driver app</li><li>Portal desk</li></ul></div>
+    </div>
+    <div class="duo">
+      <div class="ai">
+        <small>ISPATONE INTELLIGENCE</small>
+        <h3>Ask your mill a question, in Bangla or English.</h3>
+        <div class="q bn">গত সপ্তাহে কোন জোনে সবচেয়ে বেশি রড বিক্রি হয়েছে?<em>Answered with a chart and a link to the source screen</em></div>
+        <ul><li>Demand forecast by size, with seasonality</li><li>Anomaly scores on weights, deductions and power</li><li>Alerts such as a dealer who stopped lifting</li><li>Least-cost charge mix with an exact optimiser</li></ul>
+        <p class="c">Answers only cover what each person is allowed to see.</p>
+      </div>
+      <div class="roles">
+        <small>34 ROLES, EACH WITH ITS OWN SCREENS</small>
+        <div class="rg"><span>Managing Director</span><span>Plant Head</span><span>Gate &amp; weighbridge</span><span>Scrap grader</span><span>Melt &amp; rolling</span><span>QC engineer</span><span>LC officer</span><span>DO desk &amp; dispatch</span><span>Accountant &amp; VAT</span><span>HR &amp; payroll</span><span>Internal auditor</span><span>Dealers, vendors, drivers</span></div>
+        <p>Whoever creates a PO, journal or payment can never approve it. Every change is kept in a tamper-evident, hash-chained audit trail.</p>
+        <div class="bnl"><b>বাংলায় চালান আপনার মিল</b><p style="margin-top:1.5mm">Switch between Bangla and English at any time. July–June fiscal year, lakh and crore, phone and desktop.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div><span>IspatOne · Steel ERP by TechBeez</span><b>07</b></div></div>
+</section>
+
+<!-- ═════════ 8 · CLOSE ═════════ -->
+<section class="page close">
+  <img class="photo" src="img/metro.jpg" alt="Dhaka metro rail piers under construction" style="height:78mm;object-position:center 60%">
+  <div class="pad" style="padding-top:12mm">
+    <p class="eyebrow">Getting started</p>
+    <h2 class="h2">See it working on your own sizes, zones and prices.</h2>
+    <p class="lead">We bring IspatOne to your mill and head office, load your product list and walk through a scrap truck, a heat and a dealer order with your team, in about 45 minutes.</p>
+    <div class="four">
+      <div><i>1</i><h3>Discovery</h3><p>A one-to-two-day workshop at the plant and head office.</p></div>
+      <div><i>2</i><h3>Wave 1 live</h3><p>Gate, weighbridge, yard, sales, dispatch and cockpit in 12–16 weeks.</p></div>
+      <div><i>3</i><h3>Cost &amp; finance</h3><p>Melt shop, rolling, QC, costing, full finance and VAT next.</p></div>
+      <div><i>4</i><h3>Optimise</h3><p>Planning, maintenance, energy, HR, portals and intelligence.</p></div>
+    </div>
+  </div>
+  <div class="try">
+    <div>
+      <small>TRY THE LIVE DEMO NOW</small>
+      <p class="url">[DEMO URL]</p>
+      <p>Open it on a phone or laptop and pick a role from the sign-in page. It runs on 30 days of history at a fictional mill. Every demo account uses the password <b>demo123</b>.</p>
+      <div class="logins"><span>md</span><span>planthead</span><span>wb</span><span>melt</span><span>qc</span><span>dodesk</span><span>cfo</span><span>dealer1</span><span>auditor</span></div>
+      <p>To book a visit to your mill: [YOUR PHONE] · [YOUR EMAIL]</p>
+    </div>
+    <div><div class="qr">QR code for<br>[DEMO URL]</div><p class="qr-cap">Scan to open</p></div>
+  </div>
+  <div class="base">
+    <div class="mark"><span class="tile"><img src="img/techbeez-logo.jpg" alt=""></span><div class="wordmark" style="text-align:left"><b>Tech<span>Beez</span></b><small>AI PRODUCT &amp; SOFTWARE SOLUTIONS</small></div></div>
+    <p class="credits">Photographs from Wikimedia Commons: Alfred T. Palmer (public domain), Nayeemgms (CC BY 4.0), Jeremy Segrott (CC BY 2.0), Useradd (CC BY-SA 3.0) and Salim Khandoker (CC BY-SA 4.0). Product screens are illustrations using a fictional demo company.</p>
+  </div>
+</section>
+
+</body>
+</html>
